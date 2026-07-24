@@ -57,5 +57,5 @@ Implementation checklist derived from Core spec / `acceptance-criteria.md`. Tick
 - [x] Test results recorded
 - [x] Code review notes + review fixes
 - [x] Prompt logs (planning, design, implementation, testing, debugging, documentation)
-- [x] Manual restart-persistence confirmed (Compose volume); acceptance criteria ticked
+- [x] Manual restart-persistence confirmed against local Mongo; acceptance criteria ticked (Compose documented, not run here)
 - [ ] Stretch (auth, pagination, etc.) — out of scope unless asked

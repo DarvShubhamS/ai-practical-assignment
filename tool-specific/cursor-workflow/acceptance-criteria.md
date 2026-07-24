@@ -41,7 +41,7 @@ Stretch is **out of scope**.
   - [x] In Progress → Resolved
   - [x] In Progress → Cancelled
   - [x] Resolved → Closed
-- [x] Restart API (and Mongo with Compose volume); previously created tickets/comments still present
+- [x] Restart API (and local Mongo); previously created tickets/comments still present (verified on this machine without Docker/Compose; Compose volume path remains documented for others)
 
 ## Validation
 

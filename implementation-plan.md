@@ -51,7 +51,7 @@ Ordered build plan for Core. Status reflects the repo as of the post-review hygi
 - [x] README runbook
 - [x] Test results, code-review notes, review fixes
 - [x] Prompt / Cursor workflow artifacts
-- [x] Restart-persistence confirmed (API + Compose Mongo volume); acceptance criteria ticked
+- [x] Restart-persistence confirmed against local Mongo; acceptance criteria ticked (Compose documented, not used here)
 - [ ] Follow-ups only if needed later: broader validation tests, `embedUser` guard, transition drift test (see `review-fixes.md`)
 
 ## Dependency order (why this sequence)

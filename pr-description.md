@@ -20,7 +20,7 @@ Auth, pagination, Swagger, user CRUD, and other Stretch items.
 - [x] Manual: allowed status transitions from UI persist; illegal ones show error and leave status unchanged
 - [x] Manual: unknown ticket URL → not-found UI
 - [x] Smoke: `POST /tickets` with extra `status` field → `400` `VALIDATION_ERROR` (unrecognized key)
-- [x] Restart API + Mongo (Compose volume); tickets/comments still present
+- [x] Restart API + local Mongo; tickets/comments still present (Compose path documented; not used on this machine — no Docker)
 
 ## How to run
 

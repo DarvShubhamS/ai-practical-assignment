@@ -55,4 +55,4 @@ Early test file failed / didn’t exercise the real API (wrong module path and n
 ## Follow-ups (not bugs)
 
 - Review follow-ups (broader validation tests, `embedUser` guard, transition drift test) — see `review-fixes.md`
-- Restart persistence: confirmed manually (API + Compose volume); tickets/comments still present — ticked in acceptance criteria
+- Restart persistence: confirmed manually against **local Mongo** (API restart; tickets/comments still present). Compose is documented but wasn’t used on this machine (no Docker). Ticked in acceptance criteria

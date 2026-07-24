@@ -8,7 +8,7 @@ Recurring method across phases: **propose → decide → write** (e.g. rules can
 
 ## 1. Primary AI tool used
 
-**Cursor** (Agent chat + project rules + Plan mode for scaffolding / design proposals + in-IDE edits).
+**Cursor** (Plan mode for planning/design proposals; Agent mode for building; project rules + in-IDE edits).
 
 Not used as a black-box paste-and-hope generator: work was sliced by phase (planning → design → implement → test → debug → review → docs), with durable markdown and code left between chats so context didn’t reset every time.
 
@@ -94,7 +94,7 @@ Prompt logs: `ai-prompts/implementation.md`, `ai-prompts/documentation.md`.
 
 Checks used on this repo:
 
-1. **Run it** — `docker compose up -d`, seed, API/web `npm run dev`, exercise create/list/detail/transitions/search in the UI.
+1. **Run it** — local Mongo (`MONGODB_URI`), seed, API/web `npm run dev`, exercise create/list/detail/transitions/search in the UI. (Compose is documented for others; Docker isn’t installed on the machine I used.)
 2. **Automated suite** — `cd apps/api && npm test` (28 tests: full 5×5 + malformed status + unknown id). See `test-results.md`.
 3. **Acceptance checklist** — tick against root / Cursor `acceptance-criteria.md` (validation 400s, UI errors, etc.).
 4. **Review triage** — PR-style review then *only* fix agreed items (`review-fixes.md`: title/description max lengths, `.strict()` on create/comment, keep-in-sync comment on web transition map). Deferred latent/`M5` follow-ups instead of rubber-stamping every suggestion.
@@ -102,8 +102,7 @@ Checks used on this repo:
 
 Example reject: first transition test draft (`ticketState.test.js` with wrong paths / wrong module name) was thrown away and replaced with HTTP integration tests against production `statusTransitions.js`.
 
-**Restart persistence:** confirmed manually — restart API + Mongo (Compose volume); previously created tickets/comments still present. Ticked on root and Cursor `acceptance-criteria.md`.
-
+**Restart persistence:** confirmed manually against **local Mongo** — restart API; previously created tickets/comments still present. Compose volume path remains in README/setup for machines with Docker; I didn’t run Compose for this check. Ticked on root and Cursor `acceptance-criteria.md`.
 ---
 
 ## 7. How you use AI for testing
