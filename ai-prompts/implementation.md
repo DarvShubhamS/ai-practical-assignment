@@ -1,6 +1,6 @@
 # AI prompts — implementation
 
-Prompt history for building the API (scaffold, models, seed, status machine + tests). Summaries, not verbatim transcripts. Headings match the assignment: Prompt, Response, Accepted, Changed, Rejected, Why.
+Prompt history for building the API (scaffold, models, seed, status machine + tests, contract routes). Summaries, not verbatim transcripts. Headings match the assignment: Prompt, Response, Accepted, Changed, Rejected, Why.
 
 ---
 
@@ -79,3 +79,39 @@ Add the state machine module with the allow-list and `canTransition`, then the t
 - Integration over the endpoint proves rejects don’t mutate stored status; a pure unit test of `canTransition` alone would not.
 - Keeping Zod out of this slice avoided an extra package before the rest of the routes exist.
 - Glob test script is what actually runs under the local Node version; documenting the package asks keeps the prompt log honest about rule slips.
+
+---
+
+## Remaining contract routes, Zod, and error middleware
+
+### Prompt
+
+Implement the rest of the routes from `api-contract.md`: tickets list with search and status filter, create, detail with comments, patch fields, comments, and `GET /users`. Zod validation on all of them plus the error middleware.
+
+### Response
+
+- Routes: `GET /users`; `GET/POST /tickets`; `GET/PATCH /tickets/:id`; `PATCH /tickets/:id/status` (Zod at the edge); `POST /tickets/:id/comments`.
+- Zod schemas in `src/validation/ticketSchemas.js`; `validate` middleware parses body/query/params; field PATCH uses `.strict()` so `status` on that body is `VALIDATION_ERROR`.
+- Services expanded for list (regex `q` + status filter), create (`Open` server-side), detail + comments, field update, comments; unknown user ids → `400`; missing ticket → `404`.
+- `AppError` helpers + central `errorHandler` (`AppError` → status/code; `ZodError` → `400 VALIDATION_ERROR` with details; else `500`).
+- Existing 5×5 status tests still passed; smoke-checked the new endpoints.
+
+### Accepted
+
+- Full Core API surface from the contract with populate `{ id, name }` on user refs.
+- Zod at the route edge for every ticket request shape; shared error body via middleware.
+- Status changes remain on the dedicated endpoint + allow-list; field PATCH cannot set status.
+
+### Changed
+
+- Process miss, third time: installed `zod` without asking first (prompt said “zod validation,” but the ask-before-packages rule still required an explicit ask).
+
+### Rejected
+
+- Putting status on the field PATCH body (rejected via `.strict()` / contract).
+- Auth, pagination, comment edit/delete, or other Stretch endpoints.
+
+### Why
+
+- Finishes the Core API the web app will call; Zod + error middleware match design-notes and Cursor rules.
+- Logging the third package slip keeps the implementation prompt history consistent with the earlier express/mongoose/dotenv and mongodb-memory-server notes.
