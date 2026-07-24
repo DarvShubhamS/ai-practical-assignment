@@ -7,7 +7,7 @@ Core full-stack app: Express + MongoDB API and a Next.js web UI for creating, li
 Install these before you start:
 
 - **Node.js** 20+ (LTS recommended) and **npm**
-- **Docker** and **Docker Compose** (for MongoDB)
+- **Docker** and **Docker Compose**, or a local MongoDB on port **27017**
 
 No cloud accounts or API keys are required for Core.
 
@@ -156,9 +156,15 @@ cd ../web && npm install
 # 4. Seed
 cd ../api && npm run seed
 
-# 5. Run (two terminals)
-npm run dev          # from apps/api
-cd ../web && npm run dev
+# 5. Run — two terminals (each `npm run dev` blocks)
+
+# Terminal 1 — API (http://localhost:4000)
+cd apps/api
+npm run dev
+
+# Terminal 2 — Web (http://localhost:3000)
+cd apps/web
+npm run dev
 ```
 
 Then open http://localhost:3000.
