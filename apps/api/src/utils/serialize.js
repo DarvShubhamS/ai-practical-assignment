@@ -6,13 +6,58 @@ function embedUser(user) {
   return { id, name: user.name };
 }
 
-function serializeTicket(ticket) {
-  const json = ticket.toJSON();
+function serializeUser(user) {
+  const json = user.toJSON();
   return {
-    ...json,
-    createdBy: embedUser(ticket.createdBy),
-    assignedTo: embedUser(ticket.assignedTo),
+    id: json.id,
+    name: json.name,
+    email: json.email,
+    role: json.role,
   };
 }
 
-module.exports = { embedUser, serializeTicket };
+function serializeTicket(ticket) {
+  const json = ticket.toJSON();
+  return {
+    id: json.id,
+    title: json.title,
+    description: json.description,
+    priority: json.priority,
+    status: json.status,
+    assignedTo: embedUser(ticket.assignedTo),
+    createdBy: embedUser(ticket.createdBy),
+    createdAt: json.createdAt,
+    updatedAt: json.updatedAt,
+  };
+}
+
+function serializeComment(comment) {
+  const json = comment.toJSON();
+  const ticketId =
+    comment.ticketId && comment.ticketId._id
+      ? comment.ticketId._id.toString()
+      : (comment.ticketId?.toString?.() || json.ticketId);
+
+  return {
+    id: json.id,
+    ticketId,
+    message: json.message,
+    createdBy: embedUser(comment.createdBy),
+    createdAt: json.createdAt,
+  };
+}
+
+function serializeTicketDetail(ticket, comments) {
+  return {
+    ...serializeTicket(ticket),
+    comments: comments.map(serializeComment),
+  };
+}
+
+module.exports = {
+  embedUser,
+  serializeUser,
+  serializeTicket,
+  serializeComment,
+  serializeTicketDetail,
+};
