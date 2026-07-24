@@ -1,6 +1,10 @@
 import type { Status } from "./types";
 
-/** Mirrors apps/api statusTransitions allow-list for UI next-step buttons. */
+/**
+ * Mirrors apps/api/src/domain/statusTransitions.js for UI next-step buttons.
+ * Keep in sync with ALLOWED_TRANSITIONS there — API is the source of truth;
+ * this copy only drives which buttons the UI shows.
+ */
 export const ALLOWED_TRANSITIONS: Readonly<Record<Status, readonly Status[]>> =
   Object.freeze({
     Open: Object.freeze(["In Progress", "Cancelled"] as const),

@@ -1,6 +1,10 @@
 const { z } = require('zod');
 const { PRIORITIES, STATUSES } = require('../domain/enums');
 
+const TITLE_MAX = 200;
+const DESCRIPTION_MAX = 5000;
+const MESSAGE_MAX = 5000;
+
 const objectIdString = z
   .string({ required_error: 'Required' })
   .trim()
@@ -18,20 +22,40 @@ const listTicketsQuerySchema = z.object({
   }).optional(),
 });
 
-const createTicketBodySchema = z.object({
-  title: z.string().trim().min(1, 'title is required'),
-  description: z.string().trim().min(1, 'description is required'),
-  priority: z.enum(PRIORITIES, {
-    errorMap: () => ({ message: 'priority must be Low, Medium, or High' }),
-  }),
-  createdBy: objectIdString,
-  assignedTo: objectIdString.nullable().optional(),
-});
+const createTicketBodySchema = z
+  .object({
+    title: z
+      .string()
+      .trim()
+      .min(1, 'title is required')
+      .max(TITLE_MAX, `title must be at most ${TITLE_MAX} characters`),
+    description: z
+      .string()
+      .trim()
+      .min(1, 'description is required')
+      .max(DESCRIPTION_MAX, `description must be at most ${DESCRIPTION_MAX} characters`),
+    priority: z.enum(PRIORITIES, {
+      errorMap: () => ({ message: 'priority must be Low, Medium, or High' }),
+    }),
+    createdBy: objectIdString,
+    assignedTo: objectIdString.nullable().optional(),
+  })
+  .strict();
 
 const updateTicketBodySchema = z
   .object({
-    title: z.string().trim().min(1, 'title cannot be empty').optional(),
-    description: z.string().trim().min(1, 'description cannot be empty').optional(),
+    title: z
+      .string()
+      .trim()
+      .min(1, 'title cannot be empty')
+      .max(TITLE_MAX, `title must be at most ${TITLE_MAX} characters`)
+      .optional(),
+    description: z
+      .string()
+      .trim()
+      .min(1, 'description cannot be empty')
+      .max(DESCRIPTION_MAX, `description must be at most ${DESCRIPTION_MAX} characters`)
+      .optional(),
     priority: z
       .enum(PRIORITIES, {
         errorMap: () => ({ message: 'priority must be Low, Medium, or High' }),
@@ -57,10 +81,16 @@ const updateStatusBodySchema = z.object({
   }),
 });
 
-const createCommentBodySchema = z.object({
-  message: z.string().trim().min(1, 'message is required'),
-  createdBy: objectIdString,
-});
+const createCommentBodySchema = z
+  .object({
+    message: z
+      .string()
+      .trim()
+      .min(1, 'message is required')
+      .max(MESSAGE_MAX, `message must be at most ${MESSAGE_MAX} characters`),
+    createdBy: objectIdString,
+  })
+  .strict();
 
 module.exports = {
   objectIdString,
