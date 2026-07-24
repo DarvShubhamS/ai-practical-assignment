@@ -2,10 +2,11 @@
 
 ## Core
 
-- [ ] Create a ticket via the UI with title, description, priority (`Low` / `Medium` / `High`), assignee, and creator (from seeded users); new ticket appears with status `Open`
-- [ ] Ticket list shows tickets loaded from the database
-- [ ] Opening a ticket shows its fields and comments
-- [ ] Update title, description, priority, and assignee from the UI; changes persist after refresh
+- [ ] Create a ticket via the UI with title, description, priority (`Low` / `Medium` / `High`), and creator (from seeded users); assignee optional; new ticket appears with status `Open`
+- [ ] Create a ticket without an assignee; list/detail show unassigned (not a raw id)
+- [ ] Ticket list shows tickets loaded from the database; `createdBy` / `assignedTo` display **names** from populated `{ id, name }` (not raw ObjectIds)
+- [ ] Opening a ticket shows its fields and comments; comment authors show **names** from populated `{ id, name }`
+- [ ] Update title, description, priority, and assignee from the UI (including setting or clearing assignee); changes persist after refresh
 - [ ] Add a comment with a message and author (from seeded users); comment appears on the ticket detail after submit
 - [ ] Keyword search filters the list by title/description text
 - [ ] Status filter restricts the list to the selected status
@@ -23,7 +24,9 @@
 - [ ] Create ticket without title → API `400` with `{ error: { code, message, details } }`
 - [ ] Create ticket without priority → API `400` with the same error shape
 - [ ] Create ticket with priority other than `Low` / `Medium` / `High` → API `400`
-- [ ] Create/update with unknown assignee or creator user id → API `400` (not `404`)
+- [ ] Create ticket without `assignedTo` succeeds (`assignedTo` null in response)
+- [ ] Create/update with unknown `createdBy` → API `400` (not `404`)
+- [ ] Create/update with `assignedTo` set to an unknown user id → API `400` (not `404`)
 - [ ] Add comment with empty message → API `400`
 - [ ] Add comment with unknown author user id → API `400`
 - [ ] Filter list with an invalid status query value → API `400`
