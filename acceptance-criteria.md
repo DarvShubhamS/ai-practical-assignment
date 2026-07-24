@@ -41,7 +41,7 @@ Stretch (auth, pagination, Swagger, user CRUD, etc.) is **out of scope** and not
   - [x] In Progress → Resolved
   - [x] In Progress → Cancelled
   - [x] Resolved → Closed
-- [ ] After creating/updating data, restart the API (and Mongo if stopped with the Compose volume); previously created tickets and comments are still present
+- [x] After creating/updating data, restart the API (and Mongo if stopped with the Compose volume); previously created tickets and comments are still present
 
 ## Validation
 
