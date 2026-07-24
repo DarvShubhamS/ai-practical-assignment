@@ -60,3 +60,6 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Leftover root-owned create-next-app scaffold (safe to delete with sudo)
+apps/web-root-owned/
